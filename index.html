@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weltbilder im Wandel</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d11;
+  --bg2: #111318;
+  --bg3: #181b22;
+  --white: #f0f2f5;
+  --dim: rgba(240,242,245,0.55);
+  --dimmer: rgba(240,242,245,0.25);
+  --orange: #e8773a;
+  --blue: #4a9fd4;
+  --green: #3db87a;
+  --rule: rgba(240,242,245,0.1);
+  --rule2: rgba(240,242,245,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Barlow',sans-serif;
+  font-weight:300;
+  font-size:15px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+
+/* STARS */
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:56px;
+  background:rgba(11,13,17,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+}
+.nav-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--white);
+}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;
+  font-weight:500;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--dim);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--white);}
+
+/* HERO */
+#hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:56px 3rem 0;
+  border-bottom:1px solid var(--rule);
+  overflow:hidden;
+}
+.hero-bg-circle{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid var(--rule2);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1060px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;
+  position:relative;z-index:2;
+}
+.hero-kicker{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:500;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 0.8s 0.1s forwards;
+}
+.hero-h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800;
+  font-size:clamp(3.5rem,6vw,6rem);
+  line-height:0.92;
+  letter-spacing:-0.01em;
+  text-transform:uppercase;
+  color:var(--white);
+  margin-bottom:1.8rem;
+  opacity:0;animation:fadeUp 0.8s 0.25s forwards;
+}
+.hero-h1 span{color:var(--orange);}
+.hero-desc{
+  font-size:0.95rem;
+  color:var(--dim);
+  line-height:1.8;
+  max-width:440px;
+  opacity:0;animation:fadeUp 0.8s 0.4s forwards;
+}
+.hero-right{
+  opacity:0;animation:fadeUp 0.8s 0.5s forwards;
+  border-left:1px solid var(--rule);
+  padding-left:3rem;
+}
+.hero-data{display:flex;flex-direction:column;gap:0;}
+.hero-data-row{
+  padding:1.2rem 0;
+  border-bottom:1px solid var(--rule2);
+}
+.hero-data-row:last-child{border-bottom:none;}
+.hdr-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.62rem;
+  font-weight:500;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+  margin-bottom:0.25rem;
+}
+.hdr-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;
+  font-weight:400;
+  letter-spacing:0.04em;
+  color:var(--white);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION */
+section{position:relative;z-index:1;padding:100px 3rem 80px;}
+.container{max-width:1060px;margin:0 auto;}
+.sec-header{
+  display:flex;align-items:baseline;gap:1.5rem;
+  margin-bottom:4rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--rule);
+}
+.sec-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.65rem;
+  font-weight:500;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--dimmer);
+}
+.sec-h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:clamp(1.6rem,3vw,2.6rem);
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+  color:var(--white);
+}
+.sec-h2 span{color:var(--orange);}
+
+/* VIDEO */
+#video-section{background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.video-wrap{
+  border-radius:4px;
+  overflow:hidden;
+  border:1px solid var(--rule);
+  background:#000;
+}
+.video-wrap video{width:100%;display:block;}
+.video-caption{
+  margin-top:1rem;
+  font-size:0.75rem;
+  color:var(--dimmer);
+  letter-spacing:0.05em;
+  text-align:center;
+}
+
+/* MODELS */
+#modelle{background:var(--bg);}
+.models-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.model-card{
+  background:var(--bg2);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:2rem;
+  display:flex;flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.model-card::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+}
+.model-card.geo::after{background:var(--blue);}
+.model-card.helio::after{background:var(--orange);}
+.mc-badge{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.62rem;
+  font-weight:600;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.geo .mc-badge{color:var(--blue);}
+.helio .mc-badge{color:var(--orange);}
+.mc-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:1.3rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:var(--white);
+  margin-bottom:0.25rem;
+}
+.mc-by{
+  font-size:0.75rem;
+  color:var(--dimmer);
+  margin-bottom:1.5rem;
+  font-style:italic;
+}
+.orbit-canvas{
+  position:relative;
+  width:300px;height:300px;
+  margin:0 auto 1.5rem;
+}
+.orbit-ring{
+  position:absolute;
+  border-radius:50%;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+.geo .orbit-ring{border:1px solid rgba(74,159,212,0.18);}
+.helio .orbit-ring{border:1px solid rgba(232,119,58,0.18);}
+.planet-dot{
+  position:absolute;border-radius:50%;
+  transform:translate(-50%,-50%);z-index:5;
+  cursor:pointer;transition:transform 0.2s;
+}
+.planet-dot:hover{transform:translate(-50%,-50%) scale(1.5);}
+.model-controls{
+  display:flex;gap:0.5rem;justify-content:center;margin-bottom:1.2rem;
+}
+.ctrl-btn{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.62rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.35rem 0.9rem;
+  border:1px solid var(--rule);
+  background:transparent;color:var(--dim);
+  cursor:pointer;border-radius:2px;transition:all 0.15s;
+}
+.ctrl-btn:hover{border-color:var(--dim);color:var(--white);}
+.ctrl-btn.active{background:var(--white);color:var(--bg);border-color:var(--white);}
+.mc-desc{
+  font-size:0.82rem;
+  color:var(--dim);
+  line-height:1.75;
+  border-top:1px solid var(--rule2);
+  padding-top:1rem;
+  margin-top:auto;
+}
+.mc-desc strong{color:var(--white);font-weight:500;}
+
+/* TOOLTIP */
+.tooltip{
+  position:fixed;
+  background:rgba(240,242,245,0.96);
+  color:#111;
+  border-radius:3px;
+  padding:0.5rem 0.8rem;
+  font-size:0.73rem;
+  pointer-events:none;z-index:999;
+  display:none;max-width:180px;line-height:1.4;
+}
+.tooltip strong{display:block;color:var(--orange);margin-bottom:2px;font-weight:600;}
+
+/* TIMELINE */
+#timeline{background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.tl-outer{position:relative;}
+.tl-spine{
+  position:absolute;
+  left:120px;top:0;bottom:0;
+  width:1px;background:var(--rule);
+}
+.tl-item{
+  display:grid;
+  grid-template-columns:110px 30px 1fr;
+  gap:0;
+  padding:1.6rem 0;
+  border-bottom:1px solid var(--rule2);
+  opacity:0;transition:opacity 0.5s,transform 0.5s;
+  transform:translateY(8px);
+}
+.tl-item:last-child{border-bottom:none;}
+.tl-item.vis{opacity:1;transform:translateY(0);}
+.tl-yr{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.68rem;font-weight:500;
+  letter-spacing:0.06em;
+  color:var(--dimmer);
+  text-align:right;padding-right:1.2rem;
+  padding-top:3px;line-height:1.3;
+}
+.tl-dot-col{
+  display:flex;flex-direction:column;
+  align-items:center;padding-top:4px;
+}
+.tl-dot{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--bg2);
+  border:1.5px solid var(--rule);
+  position:relative;z-index:2;
+  flex-shrink:0;transition:all 0.2s;cursor:pointer;
+}
+.tl-item:hover .tl-dot{border-color:var(--white);background:var(--white);}
+.dot-geo{border-color:var(--blue);}
+.dot-helio{border-color:var(--orange);}
+.dot-both{border-color:var(--green);}
+.dot-geo.open{background:var(--blue);border-color:var(--blue);}
+.dot-helio.open{background:var(--orange);border-color:var(--orange);}
+.dot-both.open{background:var(--green);border-color:var(--green);}
+.tl-body{padding-left:1.5rem;}
+.tl-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:600;font-size:1rem;
+  text-transform:uppercase;letter-spacing:0.05em;
+  color:var(--white);margin-bottom:0.3rem;
+}
+.tl-tag{
+  display:inline-block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.58rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.15rem 0.55rem;border-radius:2px;
+  margin-bottom:0.5rem;
+}
+.tag-geo{background:rgba(74,159,212,0.12);color:var(--blue);border:1px solid rgba(74,159,212,0.3);}
+.tag-helio{background:rgba(232,119,58,0.12);color:var(--orange);border:1px solid rgba(232,119,58,0.3);}
+.tag-both{background:rgba(61,184,122,0.12);color:var(--green);border:1px solid rgba(61,184,122,0.3);}
+.tag-proof{background:rgba(240,242,245,0.07);color:var(--dim);border:1px solid var(--rule);}
+.tl-summary{font-size:0.82rem;color:var(--dim);margin-bottom:0.5rem;line-height:1.6;}
+.tl-toggle{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.62rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  border:none;background:none;
+  color:var(--dimmer);cursor:pointer;
+  padding:0;transition:color 0.2s;
+}
+.tl-toggle:hover{color:var(--orange);}
+.tl-detail{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s ease;
+  font-size:0.8rem;color:var(--dimmer);line-height:1.75;
+}
+.tl-detail.open{max-height:300px;}
+.tl-detail p{
+  margin-top:0.7rem;padding-top:0.7rem;
+  border-top:1px solid var(--rule2);
+}
+
+/* VERGLEICH */
+#vergleich{background:var(--bg);}
+.tab-row{display:flex;gap:0;margin-bottom:2rem;border:1px solid var(--rule);border-radius:2px;width:fit-content;}
+.tab-btn{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.68rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.55rem 1.4rem;
+  border:none;background:transparent;
+  color:var(--dim);cursor:pointer;transition:all 0.15s;
+  border-right:1px solid var(--rule);
+}
+.tab-btn:last-child{border-right:none;}
+.tab-btn.active{background:var(--white);color:var(--bg);}
+.compare-table{width:100%;border-collapse:collapse;display:none;}
+.compare-table.active{display:table;}
+.compare-table th{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.68rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.8rem 1rem;
+  border:1px solid var(--rule2);
+  background:var(--bg3);text-align:left;
+}
+.th-geo{color:var(--blue);}
+.th-helio{color:var(--orange);}
+.compare-table td{
+  padding:0.85rem 1rem;
+  border:1px solid var(--rule2);
+  font-size:0.82rem;color:var(--dim);
+  vertical-align:top;transition:background 0.15s;
+}
+.compare-table tr:hover td{background:var(--bg3);}
+.compare-table td:first-child{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--white);background:var(--bg3);width:110px;
+}
+.geo-cell{color:#89c4e8;}
+.helio-cell{color:#f0a87a;}
+.summary-cards{display:none;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.summary-cards.active{display:grid;}
+.sum-card{
+  background:var(--bg2);border:1px solid var(--rule);
+  border-radius:3px;padding:2rem;
+  border-top-width:2px;
+}
+.sum-card.geo-card{border-top-color:var(--blue);}
+.sum-card.helio-card{border-top-color:var(--orange);}
+.sum-card h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:0.9rem;
+  text-transform:uppercase;letter-spacing:0.1em;
+  margin-bottom:1rem;
+}
+.geo-card h3{color:var(--blue);}
+.helio-card h3{color:var(--orange);}
+.sum-card ul{list-style:none;}
+.sum-card ul li{
+  font-size:0.8rem;color:var(--dim);
+  padding:0.4rem 0;
+  border-bottom:1px solid var(--rule2);
+  display:flex;gap:0.6rem;align-items:baseline;
+}
+.sum-card ul li::before{content:"—";color:var(--dimmer);flex-shrink:0;}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  background:var(--bg3);
+  border-top:1px solid var(--rule);
+  padding:3.5rem 3rem;
+}
+.footer-inner{max-width:1060px;margin:0 auto;}
+.footer-hl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:600;font-size:0.68rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--dimmer);margin-bottom:1.2rem;
+}
+.footer-sources{display:flex;flex-direction:column;gap:0.35rem;}
+.footer-sources span,
+.footer-sources a{
+  font-size:0.78rem;color:var(--dimmer);
+  text-decoration:none;transition:color 0.2s;
+}
+.footer-sources a:hover{color:var(--white);}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.5rem;
+  border-top:1px solid var(--rule2);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.68rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--dimmer);
+  display:flex;justify-content:space-between;
+}
+
+@media(max-width:768px){
+  nav{padding:0 1rem;}
+  section{padding:80px 1.5rem 60px;}
+  .hero-inner,.models-grid,.summary-cards{grid-template-columns:1fr;}
+  .hero-right{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:2rem;}
+  .tl-spine{left:80px;}
+  .tl-item{grid-template-columns:70px 28px 1fr;}
+  footer{padding:2.5rem 1.5rem;}
+  .footer-bottom{flex-direction:column;gap:0.5rem;}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="tooltip" id="tt"></div>
+
+<nav>
+  <div class="nav-logo">Weltbilder <span>im Wandel</span></div>
+  <ul class="nav-links">
+    <li><a href="#video-section">Video</a></li>
+    <li><a href="#modelle">Modelle</a></li>
+    <li><a href="#timeline">Zeitstrahl</a></li>
+    <li><a href="#vergleich">Vergleich</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle" style="width:600px;height:600px;opacity:0.3;"></div>
+  <div class="hero-bg-circle" style="width:900px;height:900px;opacity:0.15;"></div>
+  <div class="hero-bg-circle" style="width:1200px;height:1200px;opacity:0.08;"></div>
+  <div class="hero-inner container">
+    <div class="hero-left">
+      <div class="hero-kicker">Physik · Thema 1 · Max-Josef-Stift München</div>
+      <h1 class="hero-h1">Der Wandel<br>der <span>Weltbilder</span></h1>
+      <p class="hero-desc">Vom geozentrischen Modell des Ptolemäus zur heliozentrischen Revolution des Kopernikus — eine Reise durch 1.500 Jahre Astronomiegeschichte.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-data">
+        <div class="hero-data-row">
+          <div class="hdr-label">Zeitraum</div>
+          <div class="hdr-val">2. Jh. n. Chr. – 20. Jh.</div>
+        </div>
+        <div class="hero-data-row">
+          <div class="hdr-label">Zentrale Frage</div>
+          <div class="hdr-val">Erde oder Sonne im Mittelpunkt?</div>
+        </div>
+        <div class="hero-data-row">
+          <div class="hdr-label">Schlüsselfiguren</div>
+          <div class="hdr-val">Ptolemäus · Kopernikus · Kepler · Galilei · Newton</div>
+        </div>
+        <div class="hero-data-row">
+          <div class="hdr-label">Fach</div>
+          <div class="hdr-val">Physik 11
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video-section">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">00 /</span>
+      <h2 class="sec-h2">Erklärvideo</h2>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--rule);border-radius:3px;padding:2.5rem 2rem;">
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--dimmer);margin-bottom:0.5rem;">Video · Google Drive</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1.2rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);margin-bottom:0.5rem;">Der Wandel vom geozentrischen<br>zum heliozentrischen Weltbild</div>
+        <div style="font-size:0.82rem;color:var(--dimmer);">Animiertes Erklärvideo · ca. 2 Minuten</div>
+      </div>
+      <a href="https://drive.google.com/file/d/1-Tlv-_qu6Rb4s0ccZR6MKBSW6sUTVcNp/view?usp=sharing" target="_blank"
+         style="display:inline-flex;align-items:center;gap:0.8rem;background:var(--orange);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:1rem 2rem;border-radius:2px;text-decoration:none;transition:all 0.2s;white-space:nowrap;"
+         onmouseover="this.style.background='#cf6020'" onmouseout="this.style.background='var(--orange)'">
+        ▶ Video ansehen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MODELLE -->
+<section id="modelle">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">01 /</span>
+      <h2 class="sec-h2">Die zwei <span>Weltmodelle</span></h2>
+    </div>
+    <div class="models-grid">
+      <div class="model-card geo">
+        <div class="mc-badge">Modell A · Geozentrisch</div>
+        <div class="mc-title">Ptolemäisches Weltbild</div>
+        <div class="mc-by">Claudius Ptolemäus · 100–160 n. Chr.</div>
+        <div class="orbit-canvas" id="geo-c">
+          <div id="gc" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5dade2,#2980b9);box-shadow:0 0 12px rgba(41,128,185,0.6);z-index:10;cursor:pointer;"></div>
+        </div>
+        <div class="model-controls">
+          <button class="ctrl-btn active" onclick="setSp('geo',1,this)">Normal</button>
+          <button class="ctrl-btn" onclick="setSp('geo',3,this)">Schnell</button>
+          <button class="ctrl-btn" onclick="setSp('geo',0,this)">Pause</button>
+        </div>
+        <div class="mc-desc"><strong>Erde</strong> als unbewegliches Zentrum. Alle Himmelskörper bewegen sich auf <strong>Kristallsphären</strong> um die Erde. Planeten auf Epizykeln (kleine Kreise) auf einem Deferent (großer Kreis). → Hover für Details.</div>
+      </div>
+      <div class="model-card helio">
+        <div class="mc-badge">Modell B · Heliozentrisch</div>
+        <div class="mc-title">Keplersches Weltbild</div>
+        <div class="mc-by">Johannes Kepler · 1571–1630</div>
+        <div class="orbit-canvas" id="helio-c">
+          <div id="hc" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fdebd0,#e67e22);box-shadow:0 0 20px rgba(230,126,34,0.7);z-index:10;cursor:pointer;"></div>
+        </div>
+        <div class="model-controls">
+          <button class="ctrl-btn active" onclick="setSp('helio',1,this)">Normal</button>
+          <button class="ctrl-btn" onclick="setSp('helio',3,this)">Schnell</button>
+          <button class="ctrl-btn" onclick="setSp('helio',0,this)">Pause</button>
+        </div>
+        <div class="mc-desc"><strong>Sonne</strong> im Mittelpunkt des Planetensystems. Planeten auf <strong>elliptischen Bahnen</strong> (Keplers 1. Gesetz). Mond umkreist Erde. Fixsterne in sehr unterschiedlichen Entfernungen. → Hover für Details.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">02 /</span>
+      <h2 class="sec-h2">Historischer <span>Zeitstrahl</span></h2>
+    </div>
+    <div class="tl-outer">
+      <div class="tl-spine"></div>
+
+      <div class="tl-item">
+        <div class="tl-yr">ca. 2. Jh.<br>n. Chr.</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-geo"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Claudius Ptolemäus</div>
+          <span class="tl-tag tag-geo">Geozentrisch</span>
+          <div class="tl-summary">Formuliert das geozentrische Weltbild: ruhende Erde im Zentrum, Planeten auf Epizykeln.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Ptolemäus fasst das griechische Weltbild in der „Syntaxis Mathematicae" (Almagest) zusammen. Die Erde steht unbeweglich im Zentrum. Sonne, Mond und Planeten bewegen sich auf Kristallkugeln (Sphären). Planeten laufen auf kleinen Kreisen (Epizyklen) um einen Punkt auf dem großen Kreis (Deferent). Das Modell ermöglicht relativ genaue Vorhersagen der Planetenstellungen und bleibt 1.400 Jahre gültig.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">Mittelalter</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-geo"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Christliche &amp; Islamische Gelehrtenwelt</div>
+          <span class="tl-tag tag-geo">Geozentrisch</span>
+          <div class="tl-summary">Übernahme und Dogmatisierung des ptolemäischen Systems in christlicher und islamischer Gelehrtenwelt.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Das geozentrische Weltbild wird zur religiösen Wahrheit erhoben. Abweichungen gelten als Ketzerei. Das System bleibt über 1.400 Jahre nahezu unverändert. Die Kirche nutzt es zur Bestätigung der besonderen Stellung des Menschen im Universum.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">15.–frühes<br>16. Jh.</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-both"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Erste Zweifel</div>
+          <span class="tl-tag tag-both">Übergang</span>
+          <div class="tl-summary">Genauere Himmelsbeobachtungen, wachsende Diskrepanzen und rechnerische Komplexität; erste Zweifel.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Präzisere Instrumente enthüllen Unstimmigkeiten zwischen dem ptolemäischen Modell und den Beobachtungen. Um Abweichungen zu erklären, werden immer mehr Epizyklen hinzugefügt — das System wird zunehmend komplex und unelegant.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">1543</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-helio"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Nikolaus Kopernikus</div>
+          <span class="tl-tag tag-helio">Heliozentrisch</span>
+          <div class="tl-summary">Veröffentlicht „De revolutionibus orbium coelestium" – Sonne ins Zentrum, Erde als Planet.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Kopernikus stellt die Sonne in den Mittelpunkt und erklärt die Erde zum Planeten. Sein Modell ist mathematisch eleganter, arbeitet aber noch mit Kreisbahnen. Die Veröffentlichung erfolgt kurz vor seinem Tod. Es löst die „Kopernikanische Wende" aus — die größte wissenschaftliche Revolution der Neuzeit.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">Ende<br>16. Jh.</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-both"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Tycho de Brahe</div>
+          <span class="tl-tag tag-both">Hybrid-Modell</span>
+          <div class="tl-summary">Äußerst präzise Messdaten der Planetenbahnen; Entwicklung eines Mischmodells.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Tycho de Brahe ist der präziseste Beobachter seiner Zeit — ohne Fernrohr. Sein Kompromissmodell: Erde im Mittelpunkt, Sonne umkreist die Erde, alle anderen Planeten umkreisen die Sonne. Planeten auf idealen Kreisbahnen, nicht mehr an Kristallkugeln gebunden. Seine Messdaten werden später von Kepler genutzt.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">1609 / 1610</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-helio"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Galileo Galilei</div>
+          <span class="tl-tag tag-proof">Beobachtungsbeleg</span>
+          <div class="tl-summary">Entdeckt mit dem Fernrohr Jupitermonde und Venusphasen — widerlegt das strenge Geozentrismus-Modell.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Galilei entdeckt die vier großen Monde des Jupiters (Galileische Monde) — Körper, die eindeutig nicht die Erde umkreisen. Die Venusphasen zeigen, dass Venus die Sonne umläuft. Galilei stützt damit das kopernikanische Modell empirisch und gerät in Konflikt mit der Kirche (Inquisition, Hausarrest).</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">1609–1619</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-helio"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Johannes Kepler</div>
+          <span class="tl-tag tag-helio">Heliozentrisch</span>
+          <div class="tl-summary">Drei Gesetze der Planetenbewegung: elliptische Bahnen, veränderliche Bahngeschwindigkeit, Zeitraum-Bahnachse-Gesetz.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Kepler nutzt Tycho de Brahes Daten und erkennt: Planetenbahnen sind Ellipsen.<br>1. Gesetz: Planeten bewegen sich auf Ellipsen, Sonne in einem Brennpunkt.<br>2. Gesetz: Gleiche Flächen in gleichen Zeiten (Flächensatz).<br>3. Gesetz: T² ~ a³ (Verhältnis von Umlaufzeit zur Bahnhalbachse).</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">1687</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-helio"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Isaac Newton</div>
+          <span class="tl-tag tag-proof">Physikalische Erklärung</span>
+          <div class="tl-summary">Gravitationstheorie erklärt Keplers Gesetze und die Planetenbahnen physikalisch.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Newton veröffentlicht die „Principia Mathematica" und liefert die physikalische Grundlage für Keplers Gesetze: die universelle Gravitation. Jede Masse zieht jede andere an — die Kraft nimmt mit dem Quadrat des Abstands ab. Damit lassen sich alle Himmelsmechanik berechnen.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">18.–19. Jh.</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-helio"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Direkte Beobachtungsbelege</div>
+          <span class="tl-tag tag-proof">Beobachtungsbeleg</span>
+          <div class="tl-summary">Stellare Aberration, Parallaxe ferner Sterne, Foucaultsches Pendel — direkte Belege für die Erdbewegung.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Erstmals direkte messbare Belege für die Bewegung der Erde:<br>• Stellare Aberration (1727, Bradley): Verschiebung von Sternpositionen durch Erdbewegung.<br>• Sternparallaxe (1838, Bessel): Winkelverschiebung naher Sterne durch Erdumlauf.<br>• Foucaultsches Pendel (1851): Drehung der Schwingungsebene beweist Erdrotation.</p></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-yr">17.–20. Jh.</div>
+        <div class="tl-dot-col"><div class="tl-dot dot-both"></div></div>
+        <div class="tl-body">
+          <div class="tl-name">Modernes Weltbild</div>
+          <span class="tl-tag tag-both">Dezentral</span>
+          <div class="tl-summary">Die Sonne ist nur ein Stern in der Milchstraße — kein Mittelpunkt des Universums.</div>
+          <button class="tl-toggle" onclick="togTL(this)">+ Details</button>
+          <div class="tl-detail"><p>Die Astronomie erkennt: die Sonne ist ein durchschnittlicher Stern am Rand der Milchstraße. Das Universum hat keinen Mittelpunkt. Erde umkreist Sonne, Sonne umkreist galaktisches Zentrum, die Milchstraße ist eine von Milliarden Galaxien — das dezentrale moderne Weltbild ist vollständig.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VERGLEICH -->
+<section id="vergleich">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">03 /</span>
+      <h2 class="sec-h2">Geo vs. <span>Helio</span></h2>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="showTab('table',this)">Tabelle</button>
+      <button class="tab-btn" onclick="showTab('summary',this)">Übersicht</button>
+    </div>
+    <table class="compare-table active" id="tab-table">
+      <thead>
+        <tr>
+          <th>Körper</th>
+          <th class="th-geo">🌍 Geozentrisch</th>
+          <th class="th-helio">☀️ Heliozentrisch</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sonne</td><td class="geo-cell">Tägl./jährl. Kreisbewegungen auf Sphären um die Erde</td><td class="helio-cell">In Ruhe — rotiert nur um sich selbst</td></tr>
+        <tr><td>Erde</td><td class="geo-cell">In Ruhe — unbewegliches Weltzentrum</td><td class="helio-cell">Tägl. Rotation + jährl. Ellipsenbewegung um Sonne</td></tr>
+        <tr><td>Mond</td><td class="geo-cell">Tägl./monatl. Kreisbewegung um die Erde</td><td class="helio-cell">Monatl. Ellipsenbewegung um die Erde</td></tr>
+        <tr><td>Planeten</td><td class="geo-cell">Kreisbewegungen via Epizyklen auf Deferent um Erde</td><td class="helio-cell">Ellipsenbahnen um die Sonne (Keplersche Gesetze)</td></tr>
+        <tr><td>Fixsterne</td><td class="geo-cell">Auf äußerster Kristallkugel, tägl. Drehung</td><td class="helio-cell">Ruhend — in sehr unterschiedlichen Entfernungen</td></tr>
+      </tbody>
+    </table>
+    <div class="summary-cards" id="tab-summary">
+      <div class="sum-card geo-card">
+        <h3>🌍 Geozentrisch</h3>
+        <ul>
+          <li>Erde als unbewegliches Zentrum</li>
+          <li>Planeten/Sonne auf Kristallkugeln</li>
+          <li>Fixsterne auf äußerster Sphäre</li>
+          <li>Epizyklen erklären Planetenschleifen</li>
+          <li>Vertreter: Ptolemäus, Tycho de Brahe</li>
+          <li>Über 1.400 Jahre gültig</li>
+        </ul>
+      </div>
+      <div class="sum-card helio-card">
+        <h3>☀️ Heliozentrisch</h3>
+        <ul>
+          <li>Sonne im Zentrum des Planetensystems</li>
+          <li>Planeten auf Ellipsenbahnen (Kepler)</li>
+          <li>Mond umkreist die Erde</li>
+          <li>Fixsterne in sehr unterschiedl. Entfernungen</li>
+          <li>Vertreter: Kopernikus, Galilei, Kepler</li>
+          <li>Seit 16. Jh. wissenschaftlich etabliert</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-hl">Quellen · Abruf April 2026</div>
+    <div class="footer-sources">
+      <span>lernhelfer.de — Ptolemäus, Mittelalter, Galilei, Newton</span>
+      <span>studyflix.de — Erste Zweifel am geozentrischen Modell (15./16. Jh.)</span>
+      <span>wikipedia.org — Kopernikus, Kepler, Beobachtungsbelege (18./19. Jh.)</span>
+      <span>sterngucker.de — Tycho de Brahe</span>
+    </div>
+    <div class="footer-bottom">
+      <span>Interaktives Lernplakat · Physik Thema 1 · Arbeitsauftrag</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// STARS
+(function(){
+  const c=document.getElementById('stars');
+  const ctx=c.getContext('2d');
+  let S=[];
+  function resize(){c.width=innerWidth;c.height=innerHeight;}
+  function init(){S=[];for(let i=0;i<300;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.2+0.2,a:Math.random()*0.6+0.1,d:(Math.random()-0.5)*0.008});}
+  function draw(){ctx.clearRect(0,0,c.width,c.height);S.forEach(s=>{s.a+=s.d;if(s.a>0.7||s.a<0.05)s.d*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(200,215,255,${s.a})`;ctx.fill();});requestAnimationFrame(draw);}
+  window.addEventListener('resize',()=>{resize();init();});
+  resize();init();draw();
+})();
+
+// TOOLTIP
+const tt=document.getElementById('tt');
+function showTT(e,n,d){tt.innerHTML=`<strong>${n}</strong>${d}`;tt.style.display='block';}
+function moveTT(e){tt.style.left=(e.clientX+14)+'px';tt.style.top=(e.clientY+14)+'px';}
+function hideTT(){tt.style.display='none';}
+
+// PLANETS
+const GP=[
+  {n:'Mond',c:'#888',r:38,s:6,sp:0.045,d:'Monatl. Kreisbewegung um die Erde auf Kristallsphäre.'},
+  {n:'Merkur',c:'#7f8c8d',r:60,s:4,sp:0.032,d:'Kreisbewegung via Epizykel-Deferent um Erde.'},
+  {n:'Venus',c:'#c87941',r:80,s:6,sp:0.022,d:'Tägl. Kreisbewegung auf Sphäre um die Erde.'},
+  {n:'Sonne',c:'#e67e22',r:105,s:13,sp:0.015,d:'Jährl. Kreisbewegung auf Sphäre um Erde.'},
+  {n:'Mars',c:'#c0392b',r:120,s:5,sp:0.010,d:'Spezif. Kreisbewegung via Sphären um Erde.'},
+  {n:'Jupiter',c:'#c8a84b',r:138,s:8,sp:0.006,d:'Langsame Kreisbewegung auf Sphäre um Erde.'},
+  {n:'Saturn',c:'#85c1e9',r:155,s:8,sp:0.004,d:'Äußerste bekannte Planeten-Sphäre um Erde.'},
+];
+const HP=[
+  {n:'Merkur',c:'#7f8c8d',r:32,s:4,sp:0.060,d:'Schnellste Ellipsenbahn um die Sonne.'},
+  {n:'Venus',c:'#c87941',r:52,s:6,sp:0.042,d:'Ellipsenbahn; rotiert rückläufig um eigene Achse.'},
+  {n:'Erde',c:'#2980b9',r:72,s:7,sp:0.030,d:'Jährl. Ellipsenbewegung um Sonne + tägl. Rotation.'},
+  {n:'Mond',c:'#888',r:72,s:4,sp:0.120,d:'Monatl. Ellipsenbewegung um die Erde.',moon:true,hi:2},
+  {n:'Mars',c:'#c0392b',r:95,s:5,sp:0.020,d:'Ellipsenbahn; rotiert um eigene Achse.'},
+  {n:'Jupiter',c:'#c8a84b',r:120,s:9,sp:0.010,d:'Größter Planet; Ellipsenbahn um Sonne.'},
+  {n:'Saturn',c:'#85c1e9',r:145,s:8,sp:0.007,d:'Bekannt für Ringsystem; Ellipsenbahn.'},
+];
+const gS={sp:1,a:GP.map(()=>Math.random()*Math.PI*2)};
+const hS={sp:1,a:HP.map(()=>Math.random()*Math.PI*2)};
+let gE=[],hE=[];
+
+function build(id,P,E,isGeo){
+  const c=document.getElementById(id);
+  P.forEach((p,i)=>{
+    if(!p.moon){const r=document.createElement('div');r.className='orbit-ring';r.style.width=p.r*2+'px';r.style.height=p.r*2+'px';c.appendChild(r);}
+    const d=document.createElement('div');d.className='planet-dot';
+    d.style.width=p.s*2+'px';d.style.height=p.s*2+'px';
+    d.style.background=p.c;d.style.boxShadow=`0 0 5px ${p.c}99`;
+    d.addEventListener('mouseenter',e=>showTT(e,p.n,p.d));
+    d.addEventListener('mousemove',moveTT);d.addEventListener('mouseleave',hideTT);
+    c.appendChild(d);E.push(d);
+  });
+}
+
+const gc=document.getElementById('gc');
+gc.addEventListener('mouseenter',e=>showTT(e,'Erde','Unbewegliches Zentrum des Universums im geozentrischen Modell.'));
+gc.addEventListener('mousemove',moveTT);gc.addEventListener('mouseleave',hideTT);
+const hc=document.getElementById('hc');
+hc.addEventListener('mouseenter',e=>showTT(e,'Sonne','Zentrum des Planetensystems — rotiert nur um sich selbst.'));
+hc.addEventListener('mousemove',moveTT);hc.addEventListener('mouseleave',hideTT);
+
+build('geo-c',GP,gE,true);
+build('helio-c',HP,hE,false);
+
+function anim(P,S,E,cx,cy){
+  P.forEach((p,i)=>{
+    if(S.sp!==0)S.a[i]+=p.sp*S.sp*0.016;
+    let x,y;
+    if(p.moon){const h=P[p.hi];x=cx+Math.cos(S.a[p.hi])*h.r+Math.cos(S.a[i])*14;y=cy+Math.sin(S.a[p.hi])*h.r+Math.sin(S.a[i])*14;}
+    else{x=cx+Math.cos(S.a[i])*p.r;y=cy+Math.sin(S.a[i])*p.r;}
+    E[i].style.left=x+'px';E[i].style.top=y+'px';
+  });
+}
+function loop(){anim(GP,gS,gE,150,150);anim(HP,hS,hE,150,150);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+window.setSp=function(m,v,btn){
+  if(m==='geo')gS.sp=v; else hS.sp=v;
+  btn.closest('.model-controls').querySelectorAll('.ctrl-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+};
+
+// TIMELINE
+const items=document.querySelectorAll('.tl-item');
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:0.1});
+items.forEach(i=>obs.observe(i));
+
+window.togTL=function(btn){
+  const det=btn.nextElementSibling;
+  const dot=btn.closest('.tl-item').querySelector('.tl-dot');
+  det.classList.toggle('open');dot.classList.toggle('open');
+  btn.textContent=det.classList.contains('open')?'− Details':'+ Details';
+};
+
+// TABS
+window.showTab=function(t,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-table').classList.toggle('active',t==='table');
+  document.getElementById('tab-summary').classList.toggle('active',t==='summary');
+};
+</script>
+</body>
+</html>
